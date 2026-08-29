@@ -49,10 +49,16 @@ export const redes = {
   instagram: {
     label: "Instagram",
     handle: "@sandycastillo48",
+    url: "https://www.instagram.com/sandycastillo48?igsi=MWoxajZuY2U3ZGFveA%3D%3D&utm_source=qr",
   },
   tiktok: {
     label: "TikTok",
     handle: "@sandyugcshop",
+    url: "https://www.tiktok.com/@sandyugcshop?_r=1&_t=ZT-999oK3AQij7",
+  },
+  whatsapp: {
+    label: "WhatsApp",
+    url: "https://wa.me/19295948111?text=%C2%A1Hola%2C%20Sandy%21%20%F0%9F%91%8B%20Vi%20tu%20portafolio%20UGC%20y%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20tus%20servicios%20y%20opciones%20de%20colaboraci%C3%B3n%20para%20nuestra%20marca.%20%F0%9F%8E%A5%E2%9C%A8",
   },
 };
 

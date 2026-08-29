@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { hero } from "../data/content";
+import { hero, redes } from "../data/content";
 import heroPhoto from "../assets/images/foto 1 home.png";
 import { FaEnvelope, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
 
@@ -71,7 +71,7 @@ export default function Hero() {
           <motion.a
             whileHover={{ y: -4, scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            href="https://tiktok.com"
+            href={redes.tiktok.url}
             target="_blank"
             rel="noreferrer"
             aria-label="TikTok"
@@ -81,7 +81,7 @@ export default function Hero() {
           <motion.a
             whileHover={{ y: -4, scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            href="https://instagram.com"
+            href={redes.instagram.url}
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -91,22 +91,25 @@ export default function Hero() {
           <motion.a
             whileHover={{ y: -4, scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            href={`mailto:${hero.email}`}
+            href={redes.whatsapp.url}
+            target="_blank"
+            rel="noreferrer"
             aria-label="WhatsApp"
           >
             <FaWhatsapp />
           </motion.a>
         </motion.div>
 
-        <motion.p
+        <motion.a
           className="hero-email"
+          href={`mailto:${hero.email}`}
           initial="hidden"
           animate="show"
           variants={up}
           transition={{ duration: 0.7, delay: 0.56, ease }}
         >
           <FaEnvelope /> {hero.email}
-        </motion.p>
+        </motion.a>
       </div>
     </section>
   );

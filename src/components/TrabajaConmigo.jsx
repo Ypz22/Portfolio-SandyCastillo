@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
-import { cta } from "../data/content";
+import { cta, redes } from "../data/content";
 import bg from "../assets/images/fondo trabajamos juntos_.png";
 import foto from "../assets/images/foto trabajamos juntos_.png";
 import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
@@ -27,7 +27,7 @@ export default function TrabajaConmigo() {
         <Reveal direction="up" delay={0.3} className="tc-socials">
           <motion.a
             whileHover={{ y: -4, scale: 1.1 }}
-            href="https://tiktok.com"
+            href={redes.tiktok.url}
             target="_blank"
             rel="noreferrer"
             aria-label="TikTok"
@@ -36,7 +36,7 @@ export default function TrabajaConmigo() {
           </motion.a>
           <motion.a
             whileHover={{ y: -4, scale: 1.1 }}
-            href="https://instagram.com"
+            href={redes.instagram.url}
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -46,11 +46,16 @@ export default function TrabajaConmigo() {
         </Reveal>
 
         <Reveal direction="up" delay={0.4} className="tc-cta">
-          <motion.a whileHover={{ scale: 1.04 }} href={`mailto:${cta.email}`}>
-            <span className="tc-cta-line">
+          <motion.a
+            whileHover={{ scale: 1.04 }}
+            href={redes.whatsapp.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="tc-cta-line tc-cta-line--1">
               <FaWhatsapp /> {ctaLine1}
             </span>
-            <span className="tc-cta-line">{ctaLine2}</span>
+            <span className="tc-cta-line tc-cta-line--2">{ctaLine2}</span>
           </motion.a>
         </Reveal>
       </div>
