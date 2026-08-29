@@ -1,0 +1,811 @@
+/* Self-hosted: licensed for embedding (OS/2 fsType 0), from assets/tipografia/. */
+@font-face {
+  font-family: "Amsterdam Signature";
+  src: url("./assets/fonts/AmsterdamSignature.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BLT-Heirloom Light";
+  src: url("./assets/fonts/BLTHeirloomLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --terracotta: #c96f4a;
+  --sage: #b9c79a;
+  --cream: #f6efe4;
+  --taupe: #8f857f;
+  --ink: #2b2621;
+  --white: #ffffff;
+
+  font-family: "Jost", system-ui, sans-serif;
+  color-scheme: light;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--white);
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 1.5rem;
+}
+
+.script {
+  font-family: "Allura", cursive;
+}
+
+/* ---------- Hero ----------
+   Traced from the 2000 x 1162 artwork; the portrait covers the whole frame. */
+.hero {
+  padding: 0;
+}
+
+.hero-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 1162;
+  container-type: inline-size;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.hero-name {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 1;
+  font-family: "Amsterdam Signature", "Alex Brush", "Sacramento", cursive;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  pointer-events: none;
+}
+
+.hero-name-line {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  font-size: 18.6cqw;
+}
+
+.hero-name-line--1 { left: 9.08%;  top: 6.16%; }
+.hero-name-line--2 { left: 21.89%; top: 28.84%; }
+
+.hero-role,
+.hero-tags,
+.hero-email {
+  position: absolute;
+  margin: 0;
+  z-index: 1;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-role,
+.hero-tags {
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 300;
+}
+
+.hero-email {
+  font-family: "Josefin Slab", Georgia, serif;
+  font-weight: 300;
+}
+
+.hero-role {
+  left: 14.41%;
+  top: 62.38%;
+  font-size: 2.63cqw;
+  color: #f5d9ce;
+}
+
+.hero-tags {
+  left: 14.49%;
+  top: 70.51%;
+  font-size: 1.78cqw;
+  color: #f4f0ee;
+}
+
+.hero-email {
+  left: 16.75%;
+  top: 91%;
+  font-size: 2.3cqw;
+  color: #fad7c7;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.hero-email svg {
+  font-size: 0.8em;
+}
+
+.hero-socials {
+  position: absolute;
+  left: 23.4%;
+  top: 80.21%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2.45cqw;
+}
+
+.hero-socials a {
+  color: #fff;
+  font-size: 2.5cqw;
+  display: inline-flex;
+}
+
+/* ---------- Colaboraciones ----------
+   Layout mirrors the source artwork (1888 x 1056); every offset is a
+   percentage of that frame so the composition scales without drifting. */
+.colaboraciones {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
+.colaboraciones-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1888 / 1056;
+  container-type: inline-size;
+}
+
+.colaboraciones-inner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.logo-circle {
+  position: absolute;
+  z-index: 1;
+}
+
+.logo-circle--left {
+  left: 26.48%;
+  top: 5.3%;
+  width: 21.82%;
+}
+
+.logo-circle--right {
+  left: 51.27%;
+  top: 5.68%;
+  width: 21.61%;
+}
+
+/* Full-frame anchor so the tilted card inside can use frame percentages. */
+.campaign-card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.campaign-card-tilt {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.campaign-card--left .campaign-card-tilt {
+  left: 6.44%;
+  top: 38.26%;
+  width: 19.32%;
+  transform: translateY(-50%) rotate(-19deg);
+}
+
+.campaign-card--right .campaign-card-tilt {
+  /* nudged out from the artwork position so it clears the circle by the
+     same 3% the left card does */
+  left: 75.07%;
+  top: 36.74%;
+  width: 19.99%;
+  transform: translateY(-50%) rotate(21.3deg);
+}
+
+.colaboraciones-photo-wrap {
+  position: absolute;
+  left: 22%;
+  top: 17.8%;
+  width: 57.6%;
+  z-index: 3;
+}
+
+.colaboraciones-title-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.4%;
+  z-index: 4;
+  text-align: center;
+}
+
+.colaboraciones-title {
+  font-family: "Josefin Slab", Georgia, serif;
+  font-size: 2.35cqw;
+  line-height: 1;
+  letter-spacing: 1.31em;
+  text-indent: 1.31em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--cream);
+  margin: 0;
+  /* nudge right: the artwork sets the wordmark slightly off centre */
+  transform: translateX(1.1%);
+}
+
+/* ---------- Sobre mi ----------
+   Same approach as Colaboraciones: the source artwork is 1890 x 1064 and every
+   offset below is a percentage of that frame, so nothing drifts as it scales. */
+.sobre-mi {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
+.sobre-mi-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1890 / 1064;
+  container-type: inline-size;
+}
+
+.sobre-mi-inner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sm-oval {
+  position: absolute;
+  left: 12.06%;
+  top: 17.48%;
+  width: 22.06%;
+  height: 53.57%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.sm-mini {
+  position: absolute;
+  width: 10.16%;
+  height: 18.05%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sm-mini--1 { left: 4.13%; top: 62.88%; }
+.sm-mini--2 { left: 13.81%; top: 75%; }
+.sm-mini--3 { left: 25.87%; top: 71.9%; }
+
+.sm-bio {
+  position: absolute;
+  left: 41.16%;
+  top: 16.76%;
+  width: 54.34%;
+  z-index: 2;
+}
+
+.sm-bio p {
+  margin: 0;
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.42cqw;
+  line-height: 1.179;
+  color: #a98f6e;
+}
+
+.sm-int-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 41%;
+  z-index: 2;
+  text-align: center;
+}
+
+/* the wordmark sits over the right-hand column, not the whole frame */
+.sm-int-title h3,
+.sm-int-sub span {
+  display: block;
+  margin: 0 0 0 31.2%;
+}
+
+.sm-int-title h3 {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  font-size: 4.29cqw;
+  line-height: 1;
+  letter-spacing: 0.045em;
+  text-indent: 0.045em;
+  color: #a98f6e;
+}
+
+.sm-int-sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 49.07%;
+  z-index: 2;
+  text-align: center;
+}
+
+.sm-int-sub span {
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 300;
+  font-size: 1.41cqw;
+  line-height: 1;
+  letter-spacing: 0.52em;
+  text-indent: 0.52em;
+  color: #be7d5e;
+}
+
+.sm-icon {
+  position: absolute;
+  width: 7.3%;
+  height: 12.97%;
+  z-index: 2;
+}
+
+.sm-icon img {
+  object-fit: contain;
+}
+
+.sm-icon--1 { left: 50%;    top: 59.49%; }
+.sm-icon--2 { left: 62.38%; top: 59.49%; }
+.sm-icon--3 { left: 74.66%; top: 59.4%; }
+.sm-icon--4 { left: 56.98%; top: 79.23%; }
+.sm-icon--5 { left: 68.73%; top: 79.32%; }
+
+/* Curved type overlay — shares the artwork's coordinate system. */
+.sm-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sm-arc-title-text {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  font-size: 119px;
+  fill: #a98f6e;
+}
+
+.sm-arc-label {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  fill: #141414;
+}
+
+/* ---------- Curiosidades ----------
+   Mirrors the 1888 x 1062 artwork; the pills alternate between two x
+   positions to make the staircase. */
+.curiosidades {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
+.curiosidades-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1888 / 1062;
+  container-type: inline-size;
+}
+
+.cur-photo {
+  position: absolute;
+  left: -5.54%;
+  top: 2.67%;
+  width: 97.32%;
+  z-index: 1;
+}
+
+.cur-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cur-title {
+  position: absolute;
+  left: 42.1%;
+  top: 6.8%;
+  z-index: 2;
+}
+
+.cur-title h2 {
+  margin: 0;
+  font-family: "BLT-Heirloom Light", "Jost", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 7.95cqw;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: #fdfcf6;
+}
+
+.cur-row {
+  position: absolute;
+  z-index: 2;
+  width: 25.85%;
+  height: 7.64%;
+  border-radius: 999px;
+  border: 0.21cqw solid rgba(248, 245, 230, 0.92);
+  background: rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1cqw;
+}
+
+.cur-text {
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.258cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #3b3228;
+  text-align: center;
+}
+
+/* the numeral hangs outside the pill, on its left */
+.cur-num {
+  position: absolute;
+  right: 100%;
+  top: calc(50% - 0.1cqw);
+  transform: translateY(-50%);
+  margin-right: -0.2cqw;
+  font-family: "BLT-Heirloom Light", "Jost", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 6.3cqw;
+  line-height: 1;
+  color: #fdfcf6;
+}
+
+.cur-row--1 { left: 48.02%; top: 28.63%; }
+.cur-row--2 { left: 68.75%; top: 39.55%; }
+.cur-row--3 { left: 48.02%; top: 50.47%; }
+.cur-row--4 { left: 68.75%; top: 61.96%; }
+.cur-row--5 { left: 48.02%; top: 72.5%; }
+.cur-row--6 { left: 68.75%; top: 83.43%; }
+
+/* ---------- Contenidos ----------
+   Mirrors the 1020 x 1158 artwork: a 2x2 grid of phones with the category
+   set vertically down the left of each one. */
+.contenidos {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
+.contenidos-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1020 / 1158;
+  container-type: inline-size;
+}
+
+.contenidos-title-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.46%;
+  text-align: center;
+  z-index: 2;
+}
+
+.contenidos-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: 10.36cqw;
+  line-height: 1;
+  letter-spacing: -0.052em;
+  text-indent: -0.052em;
+  text-transform: uppercase;
+  color: #221a14;
+}
+
+.phone-item {
+  position: absolute;
+  width: 19.64%;
+  aspect-ratio: 512 / 1056;
+  z-index: 1;
+}
+
+.phone-item--1 { left: 21.67%; top: 20.35%; }
+.phone-item--2 { left: 64.41%; top: 20.35%; }
+.phone-item--3 { left: 21.67%; top: 61.55%; }
+.phone-item--4 { left: 64.41%; top: 61.55%; }
+
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.phone-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.phone-video {
+  position: absolute;
+  top: 3.2%;
+  left: 6%;
+  width: 88%;
+  height: 93.5%;
+  object-fit: cover;
+  border-radius: 9%/4.4%;
+  z-index: 1;
+}
+
+/* set vertically, reading bottom-to-top, just left of the handset */
+.phone-label {
+  position: absolute;
+  right: calc(100% + 3cqw);
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 400;
+  font-size: 5.78cqw;
+  line-height: 1;
+  letter-spacing: 0.079em;
+  color: #fffefb;
+  white-space: nowrap;
+}
+
+/* ---------- Muestra de redes ----------
+   Traced from the 1018 x 578 artwork: cards stepped diagonally, hand-drawn
+   arrows pointing from each card to its wordmark. */
+.muestra-redes {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+}
+
+.muestra-redes-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1018 / 578;
+  container-type: inline-size;
+}
+
+.mr-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.mr-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mr-card {
+  position: absolute;
+  z-index: 2;
+}
+
+.mr-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mr-card--tiktok { left: 2.53%;  top: 5.38%;  width: 30.38%; }
+.mr-card--insta  { left: 31.03%; top: 38.65%; width: 30.18%; }
+
+.mr-label {
+  position: absolute;
+  z-index: 3;
+}
+
+.mr-label span {
+  font-family: "American Typewriter", "Courier New", Georgia, serif;
+  font-weight: 400;
+  font-size: 3.674cqw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #3e281c;
+  white-space: nowrap;
+}
+
+.mr-label--insta  { left: 34.84%; top: 21.96%; }
+.mr-label--tiktok { left: 10.71%; top: 72.93%; }
+
+.mr-arrow {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+}
+
+.mr-arrow path {
+  stroke: #0b0906;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mr-arrow--insta  { left: 58.84%; top: 28.89%; width: 3.63%; height: 13.67%; }
+.mr-arrow--tiktok { left: 2.95%;  top: 62.46%; width: 4.91%; height: 13.49%; }
+
+/* ---------- Trabaja conmigo ----------
+   Traced from the 1018 x 544 artwork. */
+.trabaja-conmigo {
+  background-size: cover;
+  background-position: center;
+  padding: 0;
+  color: var(--cream);
+}
+
+.trabaja-conmigo-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1018 / 544;
+  container-type: inline-size;
+}
+
+.tc-photo {
+  position: absolute;
+  left: -2.69%;
+  top: -10.09%;
+  width: 108.28%;
+  z-index: 1;
+}
+
+.tc-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tc-title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tc-title h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 7.3cqw;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.tc-line {
+  position: absolute;
+  left: 4%;
+  display: block;
+  white-space: nowrap;
+}
+
+.tc-line--1,
+.tc-line--2 {
+  font-weight: 700;
+}
+
+/* the artwork sets the last line in a lighter weight */
+.tc-line--3 {
+  font-weight: 500;
+  letter-spacing: 0.085em;
+}
+
+.tc-line--1 { top: 5.2%; }
+.tc-line--2 { top: 16.28%; }
+.tc-line--3 { top: 29%; }
+
+.tc-socials {
+  position: absolute;
+  left: 10.2%;
+  top: 74.4%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2.82cqw;
+}
+
+.tc-socials a {
+  color: var(--cream);
+  font-size: 3.76cqw;
+  display: inline-flex;
+}
+
+/* anchored on the right edge: both lines end flush, as in the artwork.
+   (No transform here — framer-motion owns transform on Reveal wrappers.) */
+.tc-cta {
+  position: absolute;
+  right: 3.14%;
+  top: 71.52%;
+  z-index: 2;
+}
+
+.tc-cta a {
+  display: block;
+  text-align: right;
+  text-decoration: none;
+  color: var(--cream);
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-weight: 700;
+  font-size: 4.05cqw;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.tc-cta-line {
+  display: block;
+}
+
+.tc-cta-line svg {
+  vertical-align: -0.1em;
+  font-size: 0.86em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  section {
+    padding: 3.5rem 1.25rem;
+  }
+
+}
