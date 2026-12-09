@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Original video sources stay local; the website uses optimized MP4 copies.
+src/assets/videos/originales/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

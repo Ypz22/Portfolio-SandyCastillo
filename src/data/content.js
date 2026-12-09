@@ -42,6 +42,9 @@ export const contenidos = {
     { label: "Haircare", video: "HAIRCARE.mp4" },
     { label: "Makeup", video: "MAKEUP.mp4" },
     { label: "Home", video: "HOME.mp4" },
+    { label: "AliExpress", video: "aliexpress-ofertas.mp4" },
+    { label: "Rutina capilar", video: "rutina-capilar.mp4" },
+    { label: "Cuidado de puntas", video: "cuidado-puntas-actualizado.mp4" },
   ],
 };
 

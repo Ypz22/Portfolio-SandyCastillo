@@ -1,5 +1,19 @@
 # React + Vite
 
+## Videos del portafolio
+
+Los videos publicados están en `src/assets/videos/` en formato MP4 y se registran
+en `contenidos.categories` dentro de `src/data/content.js`. Cada entrada contiene
+la etiqueta visible (`label`) y el nombre exacto del archivo (`video`).
+
+Los originales de los tres videos añadidos se conservan localmente en
+`src/assets/videos/originales/`, una carpeta excluida de Git por su tamaño.
+La página usa sus versiones H.264/AAC a 720 × 1280, con inicio progresivo
+(`faststart`); los originales no se incluyen en la compilación.
+
+La sección distribuye los teléfonos en dos columnas y una hasta 540 px.
+La última fila queda centrada automáticamente.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

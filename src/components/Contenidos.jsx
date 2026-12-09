@@ -7,8 +7,7 @@ import phoneFrame from "../assets/images/iphone17.png";
 const videos = import.meta.glob("../assets/videos/*.mp4", { eager: true, query: "?url", import: "default" });
 
 function videoUrl(name) {
-  const match = Object.entries(videos).find(([path]) => path.endsWith(name));
-  return match ? match[1] : "";
+  return videos[`../assets/videos/${name}`];
 }
 
 export default function Contenidos() {
@@ -21,16 +20,18 @@ export default function Contenidos() {
 
         {contenidos.categories.map((cat, i) => (
           <Reveal
-            key={cat.label}
+            key={cat.video}
             direction={i % 2 === 0 ? "right" : "left"}
-            delay={0.12 + i * 0.1}
-            className={`phone-item phone-item--${i + 1}`}
+            delay={0.12 + (i % 2) * 0.1}
+            className="phone-item"
           >
-            <span className="phone-label">{cat.label}</span>
             <motion.div whileHover={{ y: -10, scale: 1.03 }} className="phone-mockup">
+              <span className="phone-label">{cat.label}</span>
               <video
                 className="phone-video"
                 src={videoUrl(cat.video)}
+                aria-label={cat.label}
+                preload="metadata"
                 autoPlay
                 muted
                 loop
