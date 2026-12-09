@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 import { curiosidades } from "../data/content";
 import bg from "../assets/images/fondo curiosidades.png";
-import foto from "../assets/images/foto curiosidades.png";
+import foto from "../assets/images/sandy-curiosidades.png";
 
 export default function Curiosidades() {
   return (

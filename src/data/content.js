@@ -45,6 +45,7 @@ export const contenidos = {
     { label: "AliExpress", video: "aliexpress-ofertas.mp4" },
     { label: "Rutina capilar", video: "rutina-capilar.mp4" },
     { label: "Cuidado de puntas", video: "cuidado-puntas-actualizado.mp4" },
+    { label: "Skincare de aguacate", video: "rutina-skincare-aguacate.mp4" },
   ],
 };
 

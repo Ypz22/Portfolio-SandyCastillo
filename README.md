@@ -6,7 +6,7 @@ Los videos publicados están en `src/assets/videos/` en formato MP4 y se registr
 en `contenidos.categories` dentro de `src/data/content.js`. Cada entrada contiene
 la etiqueta visible (`label`) y el nombre exacto del archivo (`video`).
 
-Los originales de los tres videos añadidos se conservan localmente en
+Los originales de los videos añadidos se conservan localmente en
 `src/assets/videos/originales/`, una carpeta excluida de Git por su tamaño.
 La página usa sus versiones H.264/AAC a 720 × 1280, con inicio progresivo
 (`faststart`); los originales no se incluyen en la compilación.

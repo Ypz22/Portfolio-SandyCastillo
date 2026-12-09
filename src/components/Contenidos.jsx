@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Reveal from "./Reveal";
 import { contenidos } from "../data/content";
 import bg from "../assets/images/fondo contenidos.png";
@@ -8,6 +9,25 @@ const videos = import.meta.glob("../assets/videos/*.mp4", { eager: true, query: 
 
 function videoUrl(name) {
   return videos[`../assets/videos/${name}`];
+}
+
+function PortfolioVideo({ src, label }) {
+  const ref = useRef(null);
+  const isNearViewport = useInView(ref, { margin: "200px" });
+
+  return (
+    <video
+      ref={ref}
+      className="phone-video"
+      src={isNearViewport ? src : undefined}
+      aria-label={label}
+      preload="metadata"
+      autoPlay
+      muted
+      loop
+      playsInline
+    />
+  );
 }
 
 export default function Contenidos() {
@@ -27,15 +47,9 @@ export default function Contenidos() {
           >
             <motion.div whileHover={{ y: -10, scale: 1.03 }} className="phone-mockup">
               <span className="phone-label">{cat.label}</span>
-              <video
-                className="phone-video"
+              <PortfolioVideo
                 src={videoUrl(cat.video)}
-                aria-label={cat.label}
-                preload="metadata"
-                autoPlay
-                muted
-                loop
-                playsInline
+                label={cat.label}
               />
               <img src={phoneFrame} alt="" className="phone-frame" />
             </motion.div>

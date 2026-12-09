@@ -443,15 +443,18 @@ section {
 
 .cur-photo {
   position: absolute;
-  left: -5.54%;
-  top: 2.67%;
-  width: 97.32%;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: 97.5%;
   z-index: 1;
 }
 
 .cur-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
   display: block;
 }
 

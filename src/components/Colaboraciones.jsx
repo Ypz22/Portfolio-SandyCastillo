@@ -44,9 +44,9 @@ export default function Colaboraciones() {
           <img src={fotoMarcas} alt="Sandy Castillo" className="colaboraciones-photo" />
         </Reveal>
 
-        <Reveal direction="up" delay={0.5} className="colaboraciones-title-wrap">
+        <div className="colaboraciones-title-wrap">
           <h2 className="colaboraciones-title">{colaboraciones.title}</h2>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
